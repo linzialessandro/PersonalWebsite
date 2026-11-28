@@ -132,6 +132,16 @@ export const publications = [
     extraLink: "https://linzialessandro.github.io/CLUE-visualizer/",
     extraLinkText: "Visualizer",
   },
+  {
+    id: 14,
+    title: "Towards a Theory of Quantum Hyperstructures.",
+    authors: "N. Cangiotti and A. Linzi.",
+    venue: "Quantum Reports",
+    year: 2026,
+    link: "https://doi.org/10.3390/quantum8040128",
+    bibtex: `@article{Cangiotti_2026, title={Towards a Theory of Quantum Hyperstructures}, volume={8}, ISSN={2624-960X}, url={http://dx.doi.org/10.3390/quantum8040128}, DOI={10.3390/quantum8040128}, number={4}, journal={Quantum Reports}, publisher={MDPI AG}, author={Cangiotti, Nicolò and Linzi, Alessandro}, year={2026}, month=Nov, pages={128} }
+`,
+  },
 ];
 
 export const preprints = [
