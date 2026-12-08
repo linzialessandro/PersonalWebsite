@@ -1,0 +1,1 @@
+import{j as e}from"./index-6DvneAei.js";const t=({kicker:s,title:r,children:a})=>e.jsxs("header",{className:"page-header",children:[s?e.jsx("p",{className:"page-kicker",children:s}):null,e.jsx("h1",{children:r}),a?e.jsx("div",{className:"subtitle",children:a}):null]});export{t as P};
