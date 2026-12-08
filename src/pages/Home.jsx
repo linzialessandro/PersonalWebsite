@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PageShell from "../components/PageShell";
 import PageMeta from "../components/PageMeta";
 import SocialLinks from "../components/SocialLinks";
 import { profile, researchThemes } from "../data/profile";
@@ -6,7 +7,7 @@ import { selectedPublications } from "../data/publications";
 
 const Home = () => {
   return (
-    <div className="page-shell">
+    <PageShell>
       <PageMeta description={profile.tagline} />
 
       <section className="monograph-hero">
@@ -25,23 +26,20 @@ const Home = () => {
           <h2 id="areas-heading" className="seminar-index-heading">
             Areas of work
           </h2>
-          <ol className="seminar-index-list">
-            {researchThemes.map((theme, idx) => (
+          <ul className="seminar-index-list">
+            {researchThemes.map((theme) => (
               <li key={theme.title} className="seminar-index-item">
-                <span className="seminar-index-num">0{idx + 1}</span>
-                <div>
-                  <h3 className="seminar-index-title">{theme.title}</h3>
-                  <p className="seminar-index-text">{theme.text}</p>
-                </div>
+                <h3 className="seminar-index-title">{theme.title}</h3>
+                <p className="seminar-index-text">{theme.text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </aside>
       </section>
 
       <section className="mt-16">
-        <div className="flex items-baseline justify-between gap-4 mb-2">
-          <h2 className="text-xl m-0">Selected papers</h2>
+        <div className="section-heading-row">
+          <h2>Selected papers</h2>
           <Link to="/publications" className="text-sm text-link">
             All publications
           </Link>
@@ -69,7 +67,7 @@ const Home = () => {
           ))}
         </div>
       </section>
-    </div>
+    </PageShell>
   );
 };
 

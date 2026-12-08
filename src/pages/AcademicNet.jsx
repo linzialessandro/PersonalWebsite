@@ -66,7 +66,7 @@ const AcademicNet = () => {
 
         <section className="content-block">
           <h2>References</h2>
-          <div>
+          <div className="ruled-list">
             {otherLinks.map((item) => (
               <ReferenceRow key={item.url} item={item} />
             ))}

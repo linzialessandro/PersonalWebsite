@@ -80,7 +80,7 @@ const items = [
 
 const SocialLinks = ({ size = 18, className = "" }) => {
   return (
-    <div className={`flex items-center gap-1.5 ${className}`.trim()}>
+    <div className={`flex flex-wrap items-center gap-1 ${className}`.trim()}>
       {items.map(({ href, label, Icon, external }) => (
         <a
           key={label}

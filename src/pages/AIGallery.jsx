@@ -19,7 +19,7 @@ const AIGallery = () => {
       <div className="content-stack">
         <section className="content-block">
           <h2>Texts</h2>
-          <div>
+          <div className="ruled-list">
             {dialogues.map((person) => (
               <article key={person.name} className="resource-row">
                 <div>
@@ -31,7 +31,7 @@ const AIGallery = () => {
                     {person.name}
                   </a>
                   {person.lang ? (
-                    <span className="ml-2 text-xs text-muted-foreground italic">
+                    <span className="ml-2 text-sm text-muted-foreground italic">
                       ({person.lang.toLowerCase()})
                     </span>
                   ) : null}
@@ -44,10 +44,10 @@ const AIGallery = () => {
 
         <section className="content-block">
           <h2>Verses</h2>
-          <div className="grid-2">
+          <div className="grid-2 grid-2-start">
             {poetry.map((poem) => (
-              <article key={poem.title} className="index-plate">
-                <h3 className="text-base mt-0 mb-3">{poem.title}</h3>
+              <article key={poem.title} className="plate">
+                <h3 className="subsection-heading mt-0 mb-3">{poem.title}</h3>
                 <p className="text-muted-foreground italic leading-7 text-[0.95rem] m-0">
                   {poem.lines.map((line) => (
                     <span key={line}>
