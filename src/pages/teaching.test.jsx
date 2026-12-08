@@ -271,4 +271,105 @@ describe("Teaching page", () => {
       )
     );
   });
+
+  it("folds AI tool groups and prompts by default and toggles them via Expand all / Collapse all", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <Teaching />
+      </MemoryRouter>
+    );
+
+    const toolsSection = container.querySelector("#ai-tools");
+    const toolDetails = Array.from(toolsSection.querySelectorAll("details"));
+    expect(toolDetails).toHaveLength(aiToolGroups.length);
+    for (const el of toolDetails) {
+      expect(el.open).toBe(false);
+    }
+
+    const toolsToggle = within(toolsSection).getByRole("button", {
+      name: "Expand all",
+    });
+    expect(toolsToggle).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(toolsToggle);
+    for (const el of toolDetails) {
+      expect(el.open).toBe(true);
+    }
+    expect(toolsToggle).toHaveTextContent("Collapse all");
+    expect(toolsToggle).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(toolsToggle);
+    for (const el of toolDetails) {
+      expect(el.open).toBe(false);
+    }
+    expect(toolsToggle).toHaveTextContent("Expand all");
+    expect(toolsToggle).toHaveAttribute("aria-pressed", "false");
+
+    const promptsSection = container.querySelector("#ai-prompts");
+    const promptDetails = Array.from(
+      promptsSection.querySelectorAll("details")
+    );
+    expect(promptDetails).toHaveLength(aiPrompts.length);
+    for (const el of promptDetails) {
+      expect(el.open).toBe(false);
+    }
+
+    const promptsToggle = within(promptsSection).getByRole("button", {
+      name: "Expand all",
+    });
+    fireEvent.click(promptsToggle);
+    for (const el of promptDetails) {
+      expect(el.open).toBe(true);
+    }
+    expect(promptsToggle).toHaveTextContent("Collapse all");
+  });
+
+  it("opens the targeted tool group or prompt when loaded with a matching URL hash", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/teaching#ai-tools-assistants"]}>
+        <Teaching />
+      </MemoryRouter>
+    );
+
+    const target = container.querySelector("details#ai-tools-assistants");
+    const other = container.querySelector("details#ai-tools-checking");
+    expect(target).not.toBeNull();
+    expect(target.open).toBe(true);
+    expect(other.open).toBe(false);
+    expect(
+      within(target).getByRole("link", { name: "ChatGPT" })
+    ).toBeInTheDocument();
+  });
+
+  it("keeps prompt details closed when targeting #ai-prompts and opens a specific prompt on hashchange", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/teaching#ai-prompts"]}>
+        <Teaching />
+      </MemoryRouter>
+    );
+
+    const promptsSection = container.querySelector("#ai-prompts");
+    expect(promptsSection).not.toBeNull();
+    for (const el of promptsSection.querySelectorAll("details")) {
+      expect(el.open).toBe(false);
+    }
+
+    try {
+      window.location.hash = "#ai-prompt-socratic-tutor";
+      window.dispatchEvent(new Event("hashchange"));
+
+      const promptDetails = container.querySelector(
+        "details#ai-prompt-socratic-tutor"
+      );
+      expect(promptDetails).not.toBeNull();
+      expect(promptDetails.open).toBe(true);
+      expect(
+        within(promptDetails).getByRole("button", {
+          name: "Copy prompt: Socratic tutor",
+        })
+      ).toBeInTheDocument();
+    } finally {
+      window.location.hash = "";
+    }
+  });
 });

@@ -10,17 +10,21 @@ const linkClass = (base, isActive) =>
 
 const NavList = ({ className, linkBase, pathname, onNavigate }) => (
   <ul className={className}>
-    {navLinks.map((link) => (
-      <li key={link.path}>
-        <Link
-          to={link.path}
-          onClick={onNavigate}
-          className={linkClass(linkBase, pathname === link.path)}
-        >
-          {link.name}
-        </Link>
-      </li>
-    ))}
+    {navLinks.map((link) => {
+      const isActive = pathname === link.path;
+      return (
+        <li key={link.path}>
+          <Link
+            to={link.path}
+            onClick={onNavigate}
+            aria-current={isActive ? "page" : undefined}
+            className={linkClass(linkBase, isActive)}
+          >
+            {link.name}
+          </Link>
+        </li>
+      );
+    })}
   </ul>
 );
 

@@ -18,7 +18,7 @@ const Footer = ({ pathname = "" }) => {
           </p>
           <button
             type="button"
-            className="mt-1 text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline"
+            className="footer-link-btn text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline"
             onClick={() => setIsModalOpen(true)}
           >
             About this site

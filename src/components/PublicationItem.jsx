@@ -20,7 +20,7 @@ const AuthorNames = ({ authors }) => {
 };
 
 const PublicationLinks = ({ pub }) => (
-  <div className="flex flex-col gap-1">
+  <div className="pub-links">
     <ExternalTextLink href={pub.link} className="pub-link">
       {publicationLinkLabel(pub)}
     </ExternalTextLink>

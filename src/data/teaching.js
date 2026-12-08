@@ -170,6 +170,27 @@ export const teachingApps = {
 export const teachingNav = [
   { id: "materials", label: "Materials" },
   { id: "projects", label: "Projects" },
-  { id: "students", label: "For students" },
-  { id: "ai", label: "Working with AI" },
+  {
+    id: "students",
+    label: "For students",
+    children: [
+      { id: "students-everyday", label: "Everyday tools" },
+      { id: "students-typesetting", label: "Typesetting" },
+      { id: "students-learning", label: "Learn and practice" },
+      { id: "students-computation", label: "Computation" },
+      { id: "students-visualization", label: "Visualization" },
+      { id: "students-problems", label: "Problems" },
+      { id: "students-lean", label: "Lean" },
+    ],
+  },
+  {
+    id: "ai",
+    label: "Working with AI",
+    children: [
+      { id: "ai-method", label: "How to use it" },
+      { id: "ai-tools", label: "Tools by task" },
+      { id: "ai-prompts", label: "Prompts" },
+      { id: "ai-guides", label: "Guides" },
+    ],
+  },
 ];
