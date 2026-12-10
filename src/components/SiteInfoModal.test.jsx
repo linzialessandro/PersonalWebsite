@@ -63,9 +63,8 @@ describe("SiteInfoModal", () => {
     const close = screen.getByRole("button", {
       name: "Close site information",
     });
-    const last = within(screen.getByRole("dialog")).getByRole("link", {
-      name: "GitHub",
-    });
+    const links = within(screen.getByRole("dialog")).getAllByRole("link");
+    const last = links[links.length - 1];
 
     fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
     expect(last).toHaveFocus();
