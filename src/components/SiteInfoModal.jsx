@@ -50,8 +50,37 @@ const SiteInfoModal = ({ isOpen, onClose }) => {
         <div className="info-block">
           <h3>Privacy</h3>
           <p>
-            There are no cookies or analytics. A Google Search Console file is
-            present only so the pages can be indexed.
+            There are no cookies or analytics, and the pages load no third-party
+            resources: the fonts are served from this site. A Google Search
+            Console file is present only so the pages can be indexed.
+          </p>
+          <p>
+            The site is hosted on GitHub Pages. GitHub (Microsoft) processes
+            technical data such as IP addresses to serve the pages, as described
+            in{" "}
+            <a
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              GitHub&apos;s privacy statement
+            </a>
+            .
+          </p>
+          <p>
+            The controller is Alessandro Linzi, who can be reached at{" "}
+            <a href={`mailto:${profile.email}`} className="text-link">
+              {profile.email}
+            </a>
+            . Under the GDPR you have the right to access, rectify and erase
+            your personal data, to restrict or object to its processing, and to
+            data portability, and you can exercise these rights by writing to
+            that address.
+          </p>
+          <p>
+            Clicking external links takes you to third-party sites, which have
+            their own privacy policies.
           </p>
         </div>
 
