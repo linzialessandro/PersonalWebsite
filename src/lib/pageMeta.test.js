@@ -36,11 +36,11 @@ describe("applyPageMeta", () => {
     );
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `${SITE_URL}/publications`
+      `${SITE_URL}/publications/`
     );
     expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
       "content",
-      `${SITE_URL}/publications`
+      `${SITE_URL}/publications/`
     );
     expect(content('meta[property="og:title"]')).toBe(document.title);
   });

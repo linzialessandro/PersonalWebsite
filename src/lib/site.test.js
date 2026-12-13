@@ -6,10 +6,11 @@ describe("site URLs", () => {
     vi.unstubAllEnvs();
   });
 
-  it("prefixes a path with the canonical site origin", () => {
+  it("prefixes a path with the canonical site origin and ends it with a slash", () => {
     expect(absoluteUrl()).toBe(`${SITE_URL}/`);
     expect(absoluteUrl("/")).toBe(`${SITE_URL}/`);
-    expect(absoluteUrl("/cv")).toBe(`${SITE_URL}/cv`);
+    expect(absoluteUrl("/cv")).toBe(`${SITE_URL}/cv/`);
+    expect(absoluteUrl("/cv/")).toBe(`${SITE_URL}/cv/`);
   });
 
   it("uses the Vite base path, dropping a trailing slash", () => {

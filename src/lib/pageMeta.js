@@ -1,4 +1,4 @@
-import { SITE_NAME, absoluteUrl } from "./site";
+import { absoluteUrl, pageTitle } from "./site";
 
 function setAttr(selector, name, value) {
   const node = document.querySelector(selector);
@@ -7,7 +7,7 @@ function setAttr(selector, name, value) {
 }
 
 export function applyPageMeta({ title, description, pathname }) {
-  document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+  document.title = pageTitle(title);
   if (description) {
     setAttr('meta[name="description"]', "content", description);
     setAttr('meta[property="og:description"]', "content", description);
