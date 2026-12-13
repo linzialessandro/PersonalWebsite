@@ -11,7 +11,7 @@ const linkClass = (base, isActive) =>
 const NavList = ({ className, linkBase, pathname, onNavigate }) => (
   <ul className={className}>
     {navLinks.map((link) => {
-      const isActive = pathname === link.path;
+      const isActive = pathname.replace(/\/$/, "") === link.path;
       return (
         <li key={link.path}>
           <Link

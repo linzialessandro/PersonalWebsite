@@ -22,7 +22,7 @@ describe("PageMeta", () => {
     expect(document.title).toBe(`Teaching | ${SITE_NAME}`);
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `${SITE_URL}/teaching`
+      `${SITE_URL}/teaching/`
     );
   });
 });

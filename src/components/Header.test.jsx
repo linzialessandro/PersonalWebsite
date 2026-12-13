@@ -24,6 +24,16 @@ function openMenu() {
 }
 
 describe("Header", () => {
+  it("marks the current section when the URL ends in a slash", () => {
+    renderAt("/cv/");
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+
+    expect(within(nav).getByRole("link", { name: "CV" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+  });
+
   it("lists every section in the primary nav and marks the current one", () => {
     renderAt("/teaching");
     const nav = screen.getByRole("navigation", { name: "Primary" });

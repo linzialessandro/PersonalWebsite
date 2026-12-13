@@ -6,6 +6,12 @@ export function getBasename() {
   return base || undefined;
 }
 
+/** Canonical URL of a page. GitHub Pages serves every page as a directory, so it always ends in a slash. */
 export function absoluteUrl(pathname = "/") {
-  return `${SITE_URL}${pathname}`;
+  const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  return `${SITE_URL}${path}`;
+}
+
+export function pageTitle(title) {
+  return title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 }
