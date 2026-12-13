@@ -3,13 +3,14 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import PageFallback from "./components/PageFallback";
 import Home from "./pages/Home";
+import { pageLoaders } from "./lib/pageLoaders";
 import { getBasename } from "./lib/site";
 
-const CV = lazy(() => import("./pages/CV"));
-const Publications = lazy(() => import("./pages/Publications"));
-const Teaching = lazy(() => import("./pages/Teaching"));
-const AcademicNet = lazy(() => import("./pages/AcademicNet"));
-const AIGallery = lazy(() => import("./pages/AIGallery"));
+const CV = lazy(pageLoaders.cv);
+const Publications = lazy(pageLoaders.publications);
+const Teaching = lazy(pageLoaders.teaching);
+const AcademicNet = lazy(pageLoaders["academic-net"]);
+const AIGallery = lazy(pageLoaders["ai-gallery"]);
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export const AppRoutes = () => {

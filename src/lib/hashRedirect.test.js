@@ -11,7 +11,7 @@ describe("redirectLegacyHashRoute", () => {
     vi.stubEnv("BASE_URL", "/");
     window.history.replaceState(null, "", "/#/publications");
 
-    redirectLegacyHashRoute();
+    expect(redirectLegacyHashRoute()).toBe(true);
 
     expect(window.location.pathname).toBe("/publications");
     expect(window.location.hash).toBe("");
@@ -20,7 +20,7 @@ describe("redirectLegacyHashRoute", () => {
   it("leaves ordinary paths alone", () => {
     window.history.replaceState(null, "", "/cv");
 
-    redirectLegacyHashRoute();
+    expect(redirectLegacyHashRoute()).toBe(false);
 
     expect(window.location.pathname).toBe("/cv");
   });
