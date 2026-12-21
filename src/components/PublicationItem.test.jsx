@@ -62,7 +62,7 @@ describe("PublicationItem", () => {
         pub={{
           title: "Unpublished manuscript.",
           authors: "A. Linzi.",
-          venue: "Submitted",
+          venue: "Manuscript",
           year: 2026,
           link: null,
         }}

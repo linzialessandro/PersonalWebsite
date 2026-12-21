@@ -2,18 +2,18 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { formalization } from "../data/formalization";
-import { preprints, publications, submissions } from "../data/publications";
+import { preprints, publications } from "../data/publications";
 import Publications from "./Publications";
 
 describe("Publications page", () => {
-  it("renders every listed paper, preprint, and submission", () => {
+  it("renders every listed paper and preprint", () => {
     render(
       <MemoryRouter>
         <Publications />
       </MemoryRouter>
     );
 
-    for (const item of [...publications, ...preprints, ...submissions]) {
+    for (const item of [...publications, ...preprints]) {
       expect(
         screen.getByText(item.title, { exact: false })
       ).toBeInTheDocument();
@@ -22,10 +22,13 @@ describe("Publications page", () => {
     expect(
       screen.getAllByRole("link", { name: /doi|arxiv|^link$/i })
     ).toHaveLength(
-      [...publications, ...preprints, ...submissions].filter(
-        (item) => item.link
-      ).length
+      [...publications, ...preprints].filter((item) => item.link).length
     );
+
+    expect(
+      screen.queryByRole("heading", { name: "Submitted" })
+    ).not.toBeInTheDocument();
+    expect(document.getElementById("submitted")).not.toBeInTheDocument();
   });
 
   it("offers BibTeX copy only where a stored entry exists", () => {
@@ -35,7 +38,7 @@ describe("Publications page", () => {
       </MemoryRouter>
     );
 
-    const withBibtex = [...publications, ...preprints, ...submissions].filter(
+    const withBibtex = [...publications, ...preprints].filter(
       (item) => item.bibtex
     );
     expect(screen.getAllByRole("button", { name: "BibTeX" })).toHaveLength(
@@ -51,7 +54,7 @@ describe("Publications page", () => {
         </MemoryRouter>
       );
 
-    it("is linked from the TOC and comes after Submitted", () => {
+    it("is linked from the TOC and comes after Preprints", () => {
       renderPage();
       expect(
         screen.getByRole("link", { name: "Formalized mathematics" })
@@ -59,9 +62,11 @@ describe("Publications page", () => {
       const heading = screen.getByRole("heading", {
         name: "Formalized mathematics",
       });
-      const submitted = screen.getByRole("heading", { name: "Submitted" });
+      const preprintsHeading = screen.getByRole("heading", {
+        name: "Preprints",
+      });
       expect(
-        submitted.compareDocumentPosition(heading) &
+        preprintsHeading.compareDocumentPosition(heading) &
           Node.DOCUMENT_POSITION_FOLLOWING
       ).toBeTruthy();
       const sections = document.querySelectorAll(".content-block");
