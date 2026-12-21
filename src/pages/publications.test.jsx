@@ -22,7 +22,9 @@ describe("Publications page", () => {
     expect(
       screen.getAllByRole("link", { name: /doi|arxiv|^link$/i })
     ).toHaveLength(
-      [...publications, ...preprints].filter((item) => item.link).length
+      [...publications, ...preprints, ...submissions].filter(
+        (item) => item.link
+      ).length
     );
   });
 
@@ -70,15 +72,14 @@ describe("Publications page", () => {
       renderPage();
       const text = document.getElementById("formalization").textContent;
       for (const fact of [
-        "submissions to Mathlib",
+        "ValuationTheory",
         "valuation theory",
+        "algebraic extensions of valued fields",
         "Kuhlmann",
-        "long-term project",
-        "FundamentalInequality",
-        "simple fundamental inequality",
-        "Chapter 6",
-        "Lemmas 6.12 and 6.13",
+        "ValuativeRel",
         "no sorry",
+        "standard axioms",
+        "upstreaming",
         "Lean 4.36 (rc1), Mathlib",
       ]) {
         expect(text).toContain(fact);
@@ -96,11 +97,12 @@ describe("Publications page", () => {
       renderPage();
       const items = screen.getAllByRole("listitem").map((li) => li.textContent);
       for (const result of [
-        "Residue degree f and ramification index e",
-        "Multiplicativity in towers",
-        "Immediate if and only if e = f = 1",
-        "Valuation independence (Kuhlmann Lemma 6.12)",
-        "The fundamental inequality (Lemma 6.13)",
+        "Fundamental inequality e(L/K) f(L/K) \u2264 [L:K], multiplicativity in towers, immediate-extension criterion, and equality over complete discretely valued fields",
+        "Henselian fields, unique valuation extension in arbitrary rank, and the henselization with its universal property",
+        "Ostrowski\u2019s sum \u2211 e(w) f(w) \u2264 [L:K] in arbitrary rank and characteristic",
+        "Defect, defectless fields, Ostrowski\u2019s Lemma (defect as a power of p), and Artin\u2013Schreier defect extensions",
+        "Ramification theory: decomposition, inertia, and ramification groups and fields (Z, T, V and K\u2071, K\u02b3)",
+        "Tame and purely wild extensions, Artin\u2013Schreier and Kummer extensions, and tame fields (in progress)",
       ]) {
         expect(items).toContain(result);
       }
@@ -108,8 +110,14 @@ describe("Publications page", () => {
 
     it("links externally to the repository and the book", () => {
       renderPage();
+      expect(
+        screen.getByRole("link", { name: "ValuationTheory on GitHub" })
+      ).toHaveAttribute(
+        "href",
+        "https://github.com/linzialessandro/ValuationTheory"
+      );
       for (const href of [
-        "https://github.com/linzialessandro/FundamentalInequality",
+        "https://github.com/linzialessandro/ValuationTheory",
         "https://www.fvkuhlmann.de/Fvkbook.htm",
       ]) {
         const links = Array.from(
