@@ -157,52 +157,35 @@ const Teaching = () => {
 
           <section id="projects" className="content-block">
             <h2>Projects</h2>
-            <div className="grid-2">
-              <article className="plate justify-between gap-4">
-                <div>
-                  <h3 className="text-lg mt-0 mb-2">SenzaTesto</h3>
-                  <p className="prose-quiet m-0">
-                    An open collection of AI-generated mathematics exercises for
-                    Italian students and teachers.
-                  </p>
-                </div>
-                <div className="plate-footer pt-3 border-t border-border">
-                  <ExternalTextLink href={teachingApps.senzaTesto}>
-                    Open SenzaTesto
-                  </ExternalTextLink>
-                </div>
-              </article>
-
-              <article className="plate justify-between gap-4">
-                <div>
-                  <h3 className="text-lg mt-0 mb-2">Mate-matician</h3>
-                  <p className="prose-quiet m-0">
-                    An experimental browser app for browsing MacTutor
-                    biographies. It runs as a public preview on Google AI Studio
-                    and needs a Google account.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-3 pt-3 border-t border-border">
-                  <a
-                    href={teachingApps.mateStudio}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline w-fit"
-                  >
-                    <ExternalLink size={16} aria-hidden="true" />
-                    Open preview
-                  </a>
-                  <a
-                    href={teachingApps.mateGithub}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline w-fit"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </article>
-            </div>
+            <article className="plate justify-between gap-4">
+              <div>
+                <h3 className="text-lg mt-0 mb-2">Mate-matician</h3>
+                <p className="prose-quiet m-0">
+                  An experimental browser app for browsing MacTutor biographies.
+                  It runs as a public preview on Google AI Studio and needs a
+                  Google account.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-3 border-t border-border">
+                <a
+                  href={teachingApps.mateStudio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline w-fit"
+                >
+                  <ExternalLink size={16} aria-hidden="true" />
+                  Open preview
+                </a>
+                <a
+                  href={teachingApps.mateGithub}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline w-fit"
+                >
+                  GitHub
+                </a>
+              </div>
+            </article>
           </section>
 
           <section id="students" className="content-block">

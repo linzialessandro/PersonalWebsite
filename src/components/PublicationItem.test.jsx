@@ -6,7 +6,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { publications, preprints, submissions } from "../data/publications";
+import { publications, preprints } from "../data/publications";
 import PublicationItem from "./PublicationItem";
 
 const preface = publications.find((item) => item.kind === "preface");
@@ -57,7 +57,17 @@ describe("PublicationItem", () => {
   });
 
   it("says the manuscript is in review when it has no link", () => {
-    render(<PublicationItem pub={submissions[0]} />);
+    render(
+      <PublicationItem
+        pub={{
+          title: "Unpublished manuscript.",
+          authors: "A. Linzi.",
+          venue: "Manuscript",
+          year: 2026,
+          link: null,
+        }}
+      />
+    );
     expect(screen.getByText("In review")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(

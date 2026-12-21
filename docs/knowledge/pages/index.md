@@ -5,7 +5,7 @@ Documentation of the site's page-level route components.
 # Concepts
 
 - [Home](/pages/home.md) - Identity, research themes, and selected papers.
-- [Publications](/pages/publications.md) - Articles, preprints, and submissions, newest first.
+- [Publications](/pages/publications.md) - Articles and preprints, newest first.
 - [Teaching](/pages/teaching.md) - Materials, projects, and student resources.
 - [CV](/pages/cv.md) - Appointments, education, and PDF download.
 - [Academic Network](/pages/academic-net.md) - Collaborators and reference sites.

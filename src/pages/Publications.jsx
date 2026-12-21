@@ -11,14 +11,12 @@ import {
   preprints,
   publications,
   researchProfiles,
-  submissions,
 } from "../data/publications";
 
 const publicationsNav = [
   { id: "profiles", label: "Profiles" },
   { id: "articles", label: "Articles" },
   { id: "preprints", label: "Preprints" },
-  { id: "submitted", label: "Submitted" },
   { id: formalization.id, label: formalization.title },
 ];
 
@@ -50,8 +48,8 @@ const Publications = () => {
         description="Papers, preprints, and research profiles for Alessandro Linzi."
       />
       <PageHeader kicker="Research" title="Publications">
-        Peer-reviewed articles, preprints, and work under review. Listed newest
-        first. Profile indexes for citation databases sit above the lists.
+        Peer-reviewed articles and preprints. Listed newest first. Profile
+        indexes for citation databases sit above the lists.
       </PageHeader>
 
       <TocLayout items={publicationsNav}>
@@ -82,15 +80,6 @@ const Publications = () => {
           <section id="preprints" className="content-block">
             <h2>Preprints</h2>
             <YearList items={preprints} />
-          </section>
-
-          <section id="submitted" className="content-block">
-            <h2>Submitted</h2>
-            <div className="pub-list">
-              {submissions.map((pub) => (
-                <PublicationItem key={publicationKey(pub)} pub={pub} />
-              ))}
-            </div>
           </section>
 
           <section id={formalization.id} className="content-block">

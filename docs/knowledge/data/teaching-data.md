@@ -22,5 +22,5 @@ Exports named lists and constants consumed by [Teaching Page](/pages/teaching.md
 | `codingResources`        | Colab, SciPy Lectures, and SymPy documentation                           |
 | `visualizationResources` | Desmos, GeoGebra, 3Blue1Brown, and Manim                                 |
 | `competitionResources`   | Project Euler and AoPS                                                   |
-| `teachingApps`           | Mate-matician, SenzaTesto, and AI literacy guide                         |
+| `teachingApps`           | Mate-matician and AI literacy guide                                      |
 | `teachingNav`            | Top-level section anchors (`materials`, `projects`, `students`)          |

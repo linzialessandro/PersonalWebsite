@@ -162,7 +162,6 @@ export const teachingApps = {
   mateStudio:
     "https://ai.studio/apps/d7d3b68b-cce8-4dfb-8479-25120f4cf98d?fullscreenApplet=true",
   mateGithub: "https://github.com/linzialessandro",
-  senzaTesto: "https://linzialessandro.github.io/SenzaTesto/",
   aiLiteracy:
     "https://services.google.com/fh/files/misc/bia_ai-literacy-guide_en.pdf",
 };

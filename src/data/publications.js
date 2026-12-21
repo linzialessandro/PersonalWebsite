@@ -203,16 +203,24 @@ export const preprints = [
 `,
     linkText: "arXiv:2608.10616",
   },
-];
-
-export const submissions = [
   {
-    id: 1,
-    title: "A Horn Theory of Fields and Certain Hyperfields.",
+    id: 4,
+    title: "The norm axiom and factor hyperfields.",
     authors: "A. Linzi.",
-    venue: "Submitted",
+    venue: "arXiv",
     year: 2026,
-    link: null,
+    link: "https://www.arxiv.org/abs/2611.29473",
+    bibtex: `@misc{linzi2026normaxiomfactorhyperfields,
+      title={The norm axiom and factor hyperfields},
+      author={Alessandro Linzi},
+      year={2026},
+      eprint={2611.29473},
+      archivePrefix={arXiv},
+      primaryClass={math.RA},
+      url={https://arxiv.org/abs/2611.29473},
+}
+`,
+    linkText: "arXiv:2611.29473",
   },
 ];
 
